@@ -10,26 +10,32 @@ module data_mem(
 
     logic [31:0] mem [0:31];
 
-    //write SW
+    // SW - Memory Write
     always_ff @(posedge clk) begin
 
-        if (!rst)
-            read_out <= 32'h00000000;
+        if (!rst) begin
+            for (int i = 0; i < 32; i++)
+                mem[i] <= 32'b0;
+        end
 
-        else if (memwrite)
+        else if (memwrite) begin
             mem[add] <= write_data;
+        end
+
     end
 
-    //assign read_out = (!rst) ? 32'b0 : (memread) ? mem[index] : 32'b0;
-
-        // Combinational read LW
+    // LW - Combinational Memory Read
     always_comb begin
+
         if (!rst)
-            read_out = 32'h00000000;
+            read_out = 32'b0;
+
         else if (memread)
             read_out = mem[add];
+
         else
-            read_out = 32'h00000000;
+            read_out = 32'b0;
+
     end
 
 endmodule

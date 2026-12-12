@@ -1,139 +1,128 @@
-# Single-Cycle RISC-V RV32I Processor
-
-A 32-bit single-cycle RISC-V processor implemented using SystemVerilog. The project focuses on understanding processor architecture, RTL design, instruction execution, and hardware module integration.
+# 4-Stage Pipelined RISC-V Processor
 
 ## Overview
 
-This project implements a modular single-cycle RISC-V processor based on the RV32I architecture.
+This project focuses on the design and implementation of a 4-stage pipelined RISC-V processor using SystemVerilog.
 
-Each instruction is processed through the following stages within a single clock cycle:
-
-1. Instruction Fetch
-2. Instruction Decode
-3. Execute
-4. Memory Access
-5. Write Back
-
-The processor integrates individual hardware modules to perform instruction execution, arithmetic and logical operations, memory access, and control-flow operations.
+The processor is developed by extending an existing single-cycle RISC-V processor architecture into a pipelined architecture. The objective is to understand instruction execution across multiple stages and implement pipeline registers for transferring data and control signals between stages.
 
 ## Architecture
 
-The processor consists of the following RTL modules:
+The processor is organized into four stages:
+
+1. **Instruction Fetch (IF)**
+   - Program Counter (PC)
+   - Instruction Memory
+   - PC + 4 calculation
+
+2. **Instruction Decode (ID)**
+   - Control Unit
+   - Register File
+   - Immediate Generator
+   - ALU Control
+
+3. **Execute (EX)**
+   - ALU
+   - ALU Input Multiplexer
+   - Branch Target Address Calculation
+   - Branch Control
+
+4. **Memory Access and Write Back (MEM + WB)**
+   - Data Memory
+   - Write Back Multiplexer
+   - Register File Write Back
+
+## Pipeline Registers
+
+Three pipeline registers are used to transfer information between the four stages:
+
+- **IF/ID:** Stores the fetched instruction and its corresponding PC.
+- **ID/EX:** Stores decoded operands, immediate values, instruction information, and control signals.
+- **EX/WB:** Stores execution results, memory-related information, destination register information, and the control signals required by the final stage.
+
+## Key Modules
 
 | Module | Description |
 |---|---|
-| Program Counter (PC) | Maintains the address of the current instruction |
-| Instruction Memory | Stores and provides instructions to the processor |
-| Register File | Provides source operands and stores register results |
-| Immediate Generator | Generates sign-extended immediate values |
-| Control Unit | Generates control signals based on the instruction opcode |
-| ALU Control | Determines the ALU operation |
-| ALU | Performs arithmetic, logical, shift, and comparison operations |
-| Data Memory | Supports load and store operations |
-| Branch Control | Handles branch decisions and next-PC selection |
+| `pc` | Maintains the program counter |
+| `inst_mem` | Stores and provides instructions |
+| `control` | Generates control signals |
+| `Register_Pipeline` | Supports register reads and write-back |
+| `imm_gen` | Generates immediate values |
+| `alu_control` | Generates ALU operation selection |
+| `alu` | Performs arithmetic and logical operations |
+| `data_mem` | Handles memory read and write operations |
+| `mux_alu` | Selects the second ALU operand |
+| `mux_wb` | Selects ALU or memory data for write-back |
+| `if_id` | IF-to-ID pipeline register |
+| `id_ex` | ID-to-EX pipeline register |
+| `ex_wb` | EX-to-MEM/WB pipeline register |
 
-## Features
+## Supported Instruction Subset
 
-- 32-bit RISC-V datapath.
-- Modular SystemVerilog RTL implementation.
-- Instruction fetch and decode.
-- Arithmetic and logical operations.
-- Immediate generation for different instruction formats.
-- Register-to-register and immediate-based operations.
-- Load and store operations.
-- Conditional branch handling.
-- Register file with x0 hardwired to zero.
-- Testbench-based functional simulation.
+The current control-unit implementation covers:
 
-## Instruction Support
+- R-Type: ADD, SUB, AND, OR, XOR
+- I-Type: ADDI
+- Load: LW
+- Store: SW
+- Branch: BEQ
 
-The implementation includes testing of:
+The ALU also contains implementations for additional operations, including shifts and signed/unsigned comparisons, but these are not all decoded by the current control unit.
 
-- Arithmetic instructions
-- Logical instructions
-- Load and Store instructions
-- Conditional Branch instructions
+## Design Features
 
-*Note: Refer to the RTL and testbench for the exact instruction subset implemented.*
+- Four-stage pipelined architecture.
+- Separate pipeline registers between execution stages.
+- Combinational register-file reads and synchronous writes.
+- ALU-based arithmetic and logical operations.
+- Separate instruction and data memories.
+- Branch decision and target-address calculation in the EX stage.
+- Write-back selection between ALU results and memory data.
+- WB-to-EX forwarding path in the current implementation.
+
+## Tools and Technologies
+
+- SystemVerilog
+- Icarus Verilog
+- GTKWave
+- Visual Studio Code
+- Git and GitHub
 
 ## Project Structure
 
 ```text
-single-cycle-risc-v-processor/
+Pipelined_RISC_V/
 │
 ├── rtl/
-│   ├── PC
-│   ├── Instruction Memory
-│   ├── Register File
-│   ├── Immediate Generator
-│   ├── Control Unit
-│   ├── ALU Control
-│   ├── ALU
-│   ├── Data Memory
-│   └── Top Module
+│   ├── adder.sv
+│   ├── alu.sv
+│   ├── alu_control.sv
+│   ├── control.sv
+│   ├── data_mem.sv
+│   ├── if_id.sv
+│   ├── id_ex.sv
+│   ├── ex_wb.sv
+│   ├── imm_gen.sv
+│   ├── inst_mem.sv
+│   ├── mux_alu.sv
+│   ├── mux_pc.sv
+│   ├── mux_wb.sv
+│   ├── pc.sv
+│   ├── Register_Pipeline.sv
+│   └── pipelined_processor.sv
 │
 ├── tb/
-│   └── Testbenches
 │
 ├── waveform/
-│   └── Simulation Waveforms
 │
 └── README.md
 ```
 
-## Tools Used
+## Project Status
 
-- **Language:** SystemVerilog
-- **Simulation:** Icarus Verilog
-- **Waveform Analysis:** GTKWave
+The processor is under development. The current implementation establishes the four-stage datapath and pipeline-register structure. Further integration, simulation, and verification are required to validate complete instruction execution and pipeline hazard handling.
 
-## Simulation
+## Objective
 
-The processor was functionally simulated using Icarus Verilog.
-
-General simulation workflow:
-
-1. Compile the RTL modules and testbench.
-2. Execute the generated simulation.
-3. Generate VCD waveform files.
-4. Open the waveform files in GTKWave.
-5. Observe internal signals and verify instruction execution.
-
-Example commands:
-
-```bash
-iverilog -g2012 -o sim_out <RTL_FILES> <TESTBENCH_FILE>
-
-vvp sim_out
-
-gtkwave <WAVEFORM_FILE>.vcd
-```
-
-Replace the placeholders with the actual filenames in the repository.
-
-## Verification
-
-The processor was tested using a SystemVerilog testbench.
-
-Simulation was used to examine:
-- Instruction execution.
-- ALU operations and results.
-- Register updates.
-- Load and store behaviour.
-- Branch decisions.
-- Internal processor signals through waveform analysis.
-
-## Learning Outcomes
-
-- Understanding of RISC-V instruction formats and datapath organization.
-- RTL design and integration of processor components.
-- Control signal generation and instruction decoding.
-- Functional verification using SystemVerilog testbenches.
-- Debugging and waveform analysis using GTKWave.
-
----
-
-**Status:** RTL implementation and functional simulation.
-
-**Note:** This project focuses on RTL design and simulation. Synthesis and physical design implementation have not been performed.
-# pipelined-processor
+To understand and implement the transition from a single-cycle processor to a pipelined RISC-V architecture, with emphasis on datapath organization, control-signal propagation, pipeline registers, and instruction execution.
