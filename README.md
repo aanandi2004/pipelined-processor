@@ -136,3 +136,4 @@ Simulation was used to examine:
 **Status:** RTL implementation and functional simulation.
 
 **Note:** This project focuses on RTL design and simulation. Synthesis and physical design implementation have not been performed.
+# pipelined-processor
