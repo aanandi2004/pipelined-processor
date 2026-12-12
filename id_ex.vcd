@@ -1,0 +1,231 @@
+$date
+	Sat Dec 12 23:43:42 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_id_ex $end
+$var wire 32 ! read_data_2_out [31:0] $end
+$var wire 32 " read_data_1_out [31:0] $end
+$var wire 32 # pc_out [31:0] $end
+$var wire 32 $ instruction_out [31:0] $end
+$var wire 32 % imm_gen_out [31:0] $end
+$var wire 3 & alu_ctrl_out [2:0] $end
+$var wire 1 ' RegWrite_out $end
+$var wire 1 ( MemtoReg_out $end
+$var wire 1 ) MemWrite_out $end
+$var wire 1 * MemRead_out $end
+$var wire 1 + Branch_out $end
+$var wire 1 , ALUSrc_out $end
+$var wire 2 - ALUOp_out [1:0] $end
+$var reg 2 . ALUOp_in [1:0] $end
+$var reg 1 / ALUSrc_in $end
+$var reg 1 0 Branch_in $end
+$var reg 1 1 MemRead_in $end
+$var reg 1 2 MemWrite_in $end
+$var reg 1 3 MemtoReg_in $end
+$var reg 1 4 RegWrite_in $end
+$var reg 3 5 alu_ctrl_in [2:0] $end
+$var reg 1 6 clk $end
+$var reg 32 7 imm_gen_in [31:0] $end
+$var reg 32 8 instruction_in [31:0] $end
+$var reg 32 9 pc_in [31:0] $end
+$var reg 32 : read_data_1 [31:0] $end
+$var reg 32 ; read_data_2 [31:0] $end
+$var reg 1 < rst $end
+$scope module uut $end
+$var wire 2 = ALUOp_in [1:0] $end
+$var wire 1 / ALUSrc_in $end
+$var wire 1 0 Branch_in $end
+$var wire 1 1 MemRead_in $end
+$var wire 1 2 MemWrite_in $end
+$var wire 1 3 MemtoReg_in $end
+$var wire 1 4 RegWrite_in $end
+$var wire 3 > alu_ctrl_in [2:0] $end
+$var wire 1 6 clk $end
+$var wire 32 ? imm_gen_in [31:0] $end
+$var wire 32 @ instruction_in [31:0] $end
+$var wire 32 A pc_in [31:0] $end
+$var wire 32 B read_data_1 [31:0] $end
+$var wire 32 C read_data_2 [31:0] $end
+$var wire 1 < rst $end
+$var reg 2 D ALUOp_out [1:0] $end
+$var reg 1 , ALUSrc_out $end
+$var reg 1 + Branch_out $end
+$var reg 1 * MemRead_out $end
+$var reg 1 ) MemWrite_out $end
+$var reg 1 ( MemtoReg_out $end
+$var reg 1 ' RegWrite_out $end
+$var reg 3 E alu_ctrl_out [2:0] $end
+$var reg 32 F imm_gen_out [31:0] $end
+$var reg 32 G instruction_out [31:0] $end
+$var reg 32 H pc_out [31:0] $end
+$var reg 32 I read_data_1_out [31:0] $end
+$var reg 32 J read_data_2_out [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx J
+bx I
+bx H
+bx G
+bx F
+bx E
+bx D
+b0 C
+b0 B
+b0 A
+b0 @
+b0 ?
+b0 >
+b0 =
+0<
+b0 ;
+b0 :
+b0 9
+b0 8
+b0 7
+06
+b0 5
+04
+03
+02
+01
+00
+0/
+b0 .
+bx -
+x,
+x+
+x*
+x)
+x(
+x'
+bx &
+bx %
+bx $
+bx #
+bx "
+bx !
+$end
+#5
+b0 &
+b0 E
+b0 -
+b0 D
+0'
+0,
+0)
+0(
+0*
+0+
+b0 $
+b0 G
+b0 %
+b0 F
+b0 !
+b0 J
+b0 "
+b0 I
+b0 #
+b0 H
+16
+#10
+06
+b11 .
+b11 =
+14
+1/
+b10100000000000010010011 8
+b10100000000000010010011 @
+b101 7
+b101 ?
+b10100 ;
+b10100 C
+b1010 :
+b1010 B
+b100 9
+b100 A
+1<
+#15
+b11 -
+b11 D
+1'
+1,
+b10100000000000010010011 $
+b10100000000000010010011 G
+b101 %
+b101 F
+b10100 !
+b10100 J
+b1010 "
+b1010 I
+b100 #
+b100 H
+16
+#20
+06
+b0 .
+b0 =
+04
+12
+b1000001010010000100011 8
+b1000001010010000100011 @
+b1000 7
+b1000 ?
+b110010 ;
+b110010 C
+b1100100 :
+b1100100 B
+b1000 9
+b1000 A
+#25
+b0 -
+b0 D
+0'
+1)
+b1000001010010000100011 $
+b1000001010010000100011 G
+b1000 %
+b1000 F
+b110010 !
+b110010 J
+b1100100 "
+b1100100 I
+b1000 #
+b1000 H
+16
+#30
+06
+14
+13
+11
+02
+b100000001010000110000011 8
+b100000001010000110000011 @
+b0 ;
+b0 C
+b1100 9
+b1100 A
+#35
+1'
+0)
+1(
+1*
+b100000001010000110000011 $
+b100000001010000110000011 G
+b0 !
+b0 J
+b1100 #
+b1100 H
+16
+#40
+06

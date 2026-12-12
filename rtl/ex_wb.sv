@@ -1,3 +1,4 @@
+//This carries the EX results and the required control signals into your combined MEM + WB stage.
 module ex_wb(
     input logic clk, rst,
 

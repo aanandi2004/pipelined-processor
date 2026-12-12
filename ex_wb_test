@@ -1,0 +1,222 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/va_math.vpi";
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/v2009.vpi";
+S_0xb766de8b7390 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0xb766de8b7520 .scope module, "tb_ex_wb" "tb_ex_wb" 3 1;
+ .timescale 0 0;
+v0xb766de8da8f0_0 .var "MemRead_in", 0 0;
+v0xb766de8da9b0_0 .net "MemRead_out", 0 0, v0xb766de8d96a0_0;  1 drivers
+v0xb766de8daa80_0 .var "MemWrite_in", 0 0;
+v0xb766de8dab80_0 .net "MemWrite_out", 0 0, v0xb766de8d9870_0;  1 drivers
+v0xb766de8dac50_0 .var "MemtoReg_in", 0 0;
+v0xb766de8dacf0_0 .net "MemtoReg_out", 0 0, v0xb766de8d99f0_0;  1 drivers
+v0xb766de8dadc0_0 .var "RegWrite_in", 0 0;
+v0xb766de8dae90_0 .net "RegWrite_out", 0 0, v0xb766de8d9b70_0;  1 drivers
+v0xb766de8daf60_0 .var "addr_in", 31 0;
+v0xb766de8db030_0 .net "addr_out", 31 0, v0xb766de8d9d10_0;  1 drivers
+v0xb766de8db100_0 .var "alu_res", 31 0;
+v0xb766de8db1d0_0 .net "alu_res_out", 31 0, v0xb766de8d9ed0_0;  1 drivers
+v0xb766de8db2a0_0 .var "clk", 0 0;
+v0xb766de8db370_0 .var "instruction_in", 31 0;
+v0xb766de8db440_0 .net "instruction_out", 31 0, v0xb766de8da150_0;  1 drivers
+v0xb766de8db510_0 .var "read_data_2", 31 0;
+v0xb766de8db5e0_0 .var "rst", 0 0;
+v0xb766de8db6b0_0 .net "write_data_out", 31 0, v0xb766de8da3d0_0;  1 drivers
+v0xb766de8db780_0 .var "zero", 0 0;
+S_0xb766de877650 .scope module, "uut" "ex_wb" 3 26, 4 2 0, S_0xb766de8b7520;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst";
+    .port_info 2 /INPUT 32 "addr_in";
+    .port_info 3 /INPUT 1 "zero";
+    .port_info 4 /INPUT 32 "alu_res";
+    .port_info 5 /INPUT 32 "read_data_2";
+    .port_info 6 /INPUT 32 "instruction_in";
+    .port_info 7 /INPUT 1 "Branch_in";
+    .port_info 8 /INPUT 1 "MemRead_in";
+    .port_info 9 /INPUT 1 "MemtoReg_in";
+    .port_info 10 /INPUT 1 "MemWrite_in";
+    .port_info 11 /INPUT 1 "RegWrite_in";
+    .port_info 12 /OUTPUT 32 "addr_out";
+    .port_info 13 /OUTPUT 1 "zero_out";
+    .port_info 14 /OUTPUT 32 "alu_res_out";
+    .port_info 15 /OUTPUT 32 "write_data_out";
+    .port_info 16 /OUTPUT 32 "instruction_out";
+    .port_info 17 /OUTPUT 1 "Branch_out";
+    .port_info 18 /OUTPUT 1 "MemRead_out";
+    .port_info 19 /OUTPUT 1 "MemtoReg_out";
+    .port_info 20 /OUTPUT 1 "MemWrite_out";
+    .port_info 21 /OUTPUT 1 "RegWrite_out";
+o0xf04beb82f018 .functor BUFZ 1, C4<z>; HiZ drive
+v0xb766de8b76b0_0 .net "Branch_in", 0 0, o0xf04beb82f018;  0 drivers
+v0xb766de8d9540_0 .var "Branch_out", 0 0;
+v0xb766de8d9600_0 .net "MemRead_in", 0 0, v0xb766de8da8f0_0;  1 drivers
+v0xb766de8d96a0_0 .var "MemRead_out", 0 0;
+v0xb766de8d9760_0 .net "MemWrite_in", 0 0, v0xb766de8daa80_0;  1 drivers
+v0xb766de8d9870_0 .var "MemWrite_out", 0 0;
+v0xb766de8d9930_0 .net "MemtoReg_in", 0 0, v0xb766de8dac50_0;  1 drivers
+v0xb766de8d99f0_0 .var "MemtoReg_out", 0 0;
+v0xb766de8d9ab0_0 .net "RegWrite_in", 0 0, v0xb766de8dadc0_0;  1 drivers
+v0xb766de8d9b70_0 .var "RegWrite_out", 0 0;
+v0xb766de8d9c30_0 .net "addr_in", 31 0, v0xb766de8daf60_0;  1 drivers
+v0xb766de8d9d10_0 .var "addr_out", 31 0;
+v0xb766de8d9df0_0 .net "alu_res", 31 0, v0xb766de8db100_0;  1 drivers
+v0xb766de8d9ed0_0 .var "alu_res_out", 31 0;
+v0xb766de8d9fb0_0 .net "clk", 0 0, v0xb766de8db2a0_0;  1 drivers
+v0xb766de8da070_0 .net "instruction_in", 31 0, v0xb766de8db370_0;  1 drivers
+v0xb766de8da150_0 .var "instruction_out", 31 0;
+v0xb766de8da230_0 .net "read_data_2", 31 0, v0xb766de8db510_0;  1 drivers
+v0xb766de8da310_0 .net "rst", 0 0, v0xb766de8db5e0_0;  1 drivers
+v0xb766de8da3d0_0 .var "write_data_out", 31 0;
+v0xb766de8da4b0_0 .net "zero", 0 0, v0xb766de8db780_0;  1 drivers
+v0xb766de8da570_0 .var "zero_out", 0 0;
+E_0xb766de877f50 .event posedge, v0xb766de8d9fb0_0;
+    .scope S_0xb766de877650;
+T_0 ;
+    %wait E_0xb766de877f50;
+    %load/vec4 v0xb766de8da310_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.0, 8;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0xb766de8d9d10_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0xb766de8da570_0, 0;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0xb766de8d9ed0_0, 0;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0xb766de8da3d0_0, 0;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0xb766de8da150_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0xb766de8d9540_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0xb766de8d96a0_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0xb766de8d99f0_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0xb766de8d9870_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0xb766de8d9b70_0, 0;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/vec4 v0xb766de8d9c30_0;
+    %assign/vec4 v0xb766de8d9d10_0, 0;
+    %load/vec4 v0xb766de8da4b0_0;
+    %assign/vec4 v0xb766de8da570_0, 0;
+    %load/vec4 v0xb766de8d9df0_0;
+    %assign/vec4 v0xb766de8d9ed0_0, 0;
+    %load/vec4 v0xb766de8da230_0;
+    %assign/vec4 v0xb766de8da3d0_0, 0;
+    %load/vec4 v0xb766de8da070_0;
+    %assign/vec4 v0xb766de8da150_0, 0;
+    %load/vec4 v0xb766de8b76b0_0;
+    %assign/vec4 v0xb766de8d9540_0, 0;
+    %load/vec4 v0xb766de8d9600_0;
+    %assign/vec4 v0xb766de8d96a0_0, 0;
+    %load/vec4 v0xb766de8d9930_0;
+    %assign/vec4 v0xb766de8d99f0_0, 0;
+    %load/vec4 v0xb766de8d9760_0;
+    %assign/vec4 v0xb766de8d9870_0, 0;
+    %load/vec4 v0xb766de8d9ab0_0;
+    %assign/vec4 v0xb766de8d9b70_0, 0;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_0xb766de8b7520;
+T_1 ;
+    %delay 5, 0;
+    %load/vec4 v0xb766de8db2a0_0;
+    %inv;
+    %store/vec4 v0xb766de8db2a0_0, 0, 1;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_0xb766de8b7520;
+T_2 ;
+    %vpi_call/w 3 56 "$dumpfile", "ex_wb.vcd" {0 0 0};
+    %vpi_call/w 3 57 "$dumpvars", 32'sb00000000000000000000000000000000, S_0xb766de8b7520 {0 0 0};
+    %vpi_call/w 3 59 "$monitor", "TIME=%0t | CLK=%b | RST=%b | ADDR=%0d | ALU=%0d | WRITE_DATA=%0d | INSTR=%0d | MemRead=%b | MemWrite=%b | MemtoReg=%b | RegWrite=%b", $time, v0xb766de8db2a0_0, v0xb766de8db5e0_0, v0xb766de8db030_0, v0xb766de8db1d0_0, v0xb766de8db6b0_0, v0xb766de8db440_0, v0xb766de8da9b0_0, v0xb766de8dab80_0, v0xb766de8dacf0_0, v0xb766de8dae90_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xb766de8db2a0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xb766de8db5e0_0, 0, 1;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0xb766de8daf60_0, 0, 32;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xb766de8db780_0, 0, 1;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0xb766de8db100_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0xb766de8db510_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0xb766de8db370_0, 0, 32;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xb766de8da8f0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xb766de8dac50_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xb766de8daa80_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xb766de8dadc0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0xb766de8db5e0_0, 0, 1;
+    %pushi/vec4 15, 0, 32;
+    %store/vec4 v0xb766de8daf60_0, 0, 32;
+    %pushi/vec4 15, 0, 32;
+    %store/vec4 v0xb766de8db100_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0xb766de8db510_0, 0, 32;
+    %pushi/vec4 2130355, 0, 32;
+    %store/vec4 v0xb766de8db370_0, 0, 32;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0xb766de8dadc0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 108, 0, 32;
+    %store/vec4 v0xb766de8daf60_0, 0, 32;
+    %pushi/vec4 108, 0, 32;
+    %store/vec4 v0xb766de8db100_0, 0, 32;
+    %pushi/vec4 500, 0, 32;
+    %store/vec4 v0xb766de8db510_0, 0, 32;
+    %pushi/vec4 5579811, 0, 32;
+    %store/vec4 v0xb766de8db370_0, 0, 32;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xb766de8dadc0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0xb766de8daa80_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 108, 0, 32;
+    %store/vec4 v0xb766de8daf60_0, 0, 32;
+    %pushi/vec4 108, 0, 32;
+    %store/vec4 v0xb766de8db100_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0xb766de8db510_0, 0, 32;
+    %pushi/vec4 8725123, 0, 32;
+    %store/vec4 v0xb766de8db370_0, 0, 32;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xb766de8daa80_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0xb766de8da8f0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0xb766de8dac50_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0xb766de8dadc0_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call/w 3 116 "$finish" {0 0 0};
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "-";
+    "tb/ex_wb_tb.sv";
+    "rtl/ex_wb.sv";

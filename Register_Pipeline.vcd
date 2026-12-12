@@ -1,0 +1,107 @@
+$date
+	Sat Dec 12 23:51:04 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_Register_Pipeline $end
+$var wire 32 ! out2 [31:0] $end
+$var wire 32 " out1 [31:0] $end
+$var reg 1 # clk $end
+$var reg 32 $ instr_read [31:0] $end
+$var reg 32 % instr_write [31:0] $end
+$var reg 1 & regwrite $end
+$var reg 1 ' rst $end
+$var reg 32 ( write_data [31:0] $end
+$scope module uut $end
+$var wire 1 # clk $end
+$var wire 32 ) instr_read [31:0] $end
+$var wire 32 * instr_write [31:0] $end
+$var wire 1 & regwrite $end
+$var wire 1 ' rst $end
+$var wire 32 + write_data [31:0] $end
+$var wire 5 , rs2 [4:0] $end
+$var wire 5 - rs1 [4:0] $end
+$var wire 5 . rd [4:0] $end
+$var wire 32 / out2 [31:0] $end
+$var wire 32 0 out1 [31:0] $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 1 i [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 1
+b0 0
+b0 /
+b0 .
+b0 -
+b0 ,
+b0 +
+b0 *
+b0 )
+b0 (
+0'
+0&
+b0 %
+b0 $
+0#
+b0 "
+b0 !
+$end
+#5
+b100000 1
+1#
+#10
+b101 .
+0#
+1&
+b11001 (
+b11001 +
+b1010010011 %
+b1010010011 *
+1'
+#15
+1#
+#20
+b110 .
+0#
+b110010 (
+b110010 +
+b1100010011 %
+b1100010011 *
+#25
+1#
+#30
+b11001 "
+b11001 0
+b110010 !
+b110010 /
+b101 -
+b110 ,
+0#
+0&
+b11000101000001110110011 $
+b11000101000001110110011 )
+#35
+b0 "
+b0 0
+b0 !
+b0 /
+b0 -
+b0 ,
+1#
+b110011 $
+b110011 )
+#40
+0#
+#45
+1#

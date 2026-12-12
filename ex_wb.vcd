@@ -1,0 +1,173 @@
+$date
+	Sat Dec 12 23:45:03 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_ex_wb $end
+$var wire 32 ! write_data_out [31:0] $end
+$var wire 32 " instruction_out [31:0] $end
+$var wire 32 # alu_res_out [31:0] $end
+$var wire 32 $ addr_out [31:0] $end
+$var wire 1 % RegWrite_out $end
+$var wire 1 & MemtoReg_out $end
+$var wire 1 ' MemWrite_out $end
+$var wire 1 ( MemRead_out $end
+$var reg 1 ) MemRead_in $end
+$var reg 1 * MemWrite_in $end
+$var reg 1 + MemtoReg_in $end
+$var reg 1 , RegWrite_in $end
+$var reg 32 - addr_in [31:0] $end
+$var reg 32 . alu_res [31:0] $end
+$var reg 1 / clk $end
+$var reg 32 0 instruction_in [31:0] $end
+$var reg 32 1 read_data_2 [31:0] $end
+$var reg 1 2 rst $end
+$var reg 1 3 zero $end
+$scope module uut $end
+$var wire 1 4 Branch_in $end
+$var wire 1 ) MemRead_in $end
+$var wire 1 * MemWrite_in $end
+$var wire 1 + MemtoReg_in $end
+$var wire 1 , RegWrite_in $end
+$var wire 32 5 addr_in [31:0] $end
+$var wire 32 6 alu_res [31:0] $end
+$var wire 1 / clk $end
+$var wire 32 7 instruction_in [31:0] $end
+$var wire 32 8 read_data_2 [31:0] $end
+$var wire 1 2 rst $end
+$var wire 1 3 zero $end
+$var reg 1 9 Branch_out $end
+$var reg 1 ( MemRead_out $end
+$var reg 1 ' MemWrite_out $end
+$var reg 1 & MemtoReg_out $end
+$var reg 1 % RegWrite_out $end
+$var reg 32 : addr_out [31:0] $end
+$var reg 32 ; alu_res_out [31:0] $end
+$var reg 32 < instruction_out [31:0] $end
+$var reg 32 = write_data_out [31:0] $end
+$var reg 1 > zero_out $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+x>
+bx =
+bx <
+bx ;
+bx :
+x9
+b0 8
+b0 7
+b0 6
+b0 5
+z4
+03
+02
+b0 1
+b0 0
+0/
+b0 .
+b0 -
+0,
+0+
+0*
+0)
+x(
+x'
+x&
+x%
+bx $
+bx #
+bx "
+bx !
+$end
+#5
+0%
+0'
+0&
+0(
+09
+b0 "
+b0 <
+b0 !
+b0 =
+b0 #
+b0 ;
+0>
+b0 $
+b0 :
+1/
+#10
+0/
+1,
+b1000001000000110110011 0
+b1000001000000110110011 7
+b1111 .
+b1111 6
+b1111 -
+b1111 5
+12
+#15
+1%
+z9
+b1000001000000110110011 "
+b1000001000000110110011 <
+b1111 #
+b1111 ;
+b1111 $
+b1111 :
+1/
+#20
+0/
+1*
+0,
+b10101010010010000100011 0
+b10101010010010000100011 7
+b111110100 1
+b111110100 8
+b1101100 .
+b1101100 6
+b1101100 -
+b1101100 5
+#25
+0%
+1'
+b10101010010010000100011 "
+b10101010010010000100011 <
+b111110100 !
+b111110100 =
+b1101100 #
+b1101100 ;
+b1101100 $
+b1101100 :
+1/
+#30
+0/
+1,
+1+
+1)
+0*
+b100001010010001010000011 0
+b100001010010001010000011 7
+b0 1
+b0 8
+#35
+1%
+0'
+1&
+1(
+b100001010010001010000011 "
+b100001010010001010000011 <
+b0 !
+b0 =
+1/
+#40
+0/

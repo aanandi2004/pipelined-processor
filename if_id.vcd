@@ -1,0 +1,89 @@
+$date
+	Sat Dec 12 23:39:42 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_if_id $end
+$var wire 32 ! pc_out [31:0] $end
+$var wire 32 " if_id_out [31:0] $end
+$var reg 1 # clk $end
+$var reg 32 $ instr_mem_out [31:0] $end
+$var reg 32 % pc_in [31:0] $end
+$var reg 1 & rst $end
+$scope module uut $end
+$var wire 1 # clk $end
+$var wire 1 ' flush $end
+$var wire 32 ( instr_mem_out [31:0] $end
+$var wire 32 ) pc_in [31:0] $end
+$var wire 1 & rst $end
+$var reg 32 * if_id_out [31:0] $end
+$var reg 32 + pc_out [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx +
+bx *
+b0 )
+b0 (
+z'
+0&
+b0 %
+b0 $
+0#
+bx "
+bx !
+$end
+#5
+b0 "
+b0 *
+b0 !
+b0 +
+1#
+#10
+0#
+b10100000000000010010011 $
+b10100000000000010010011 (
+b100 %
+b100 )
+1&
+#15
+b10100000000000010010011 "
+b10100000000000010010011 *
+b100 !
+b100 +
+1#
+#20
+0#
+b11100000000000100010011 $
+b11100000000000100010011 (
+b1000 %
+b1000 )
+#25
+b11100000000000100010011 "
+b11100000000000100010011 *
+b1000 !
+b1000 +
+1#
+#30
+0#
+b1000001000000110110011 $
+b1000001000000110110011 (
+b1100 %
+b1100 )
+#35
+b1000001000000110110011 "
+b1000001000000110110011 *
+b1100 !
+b1100 +
+1#
+#40
+0#
