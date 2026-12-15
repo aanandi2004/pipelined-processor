@@ -11,6 +11,7 @@ module pipelined_processor(
     logic [31:0] pc_if_id;
     logic [31:0] instruction_if_id;
 
+
     // =========================================
     // ID STAGE OUTPUTS
     // =========================================
@@ -21,15 +22,14 @@ module pipelined_processor(
     logic [31:0] immediate_id_ex;
     logic [31:0] instruction_id_ex;
 
-    logic Branch_id_ex;
     logic MemRead_id_ex;
     logic MemtoReg_id_ex;
     logic MemWrite_id_ex;
     logic ALUSrc_id_ex;
     logic RegWrite_id_ex;
 
-    logic [1:0] ALUOp_id_ex;
     logic [2:0] alu_ctrl_id_ex;
+
 
     // =========================================
     // EX STAGE OUTPUTS
@@ -45,6 +45,7 @@ module pipelined_processor(
     logic MemWrite_ex_wb;
     logic RegWrite_ex_wb;
 
+
     // =========================================
     // WB STAGE OUTPUTS
     // =========================================
@@ -52,6 +53,7 @@ module pipelined_processor(
     logic [31:0] write_back_data;
     logic [31:0] instruction_wb;
     logic RegWrite_wb;
+
 
     // =========================================
     // 1. INSTRUCTION FETCH
@@ -61,12 +63,10 @@ module pipelined_processor(
         .clk(clk),
         .rst(rst),
 
-        .branch_target(32'b0),
-        .pcsrc(1'b0),
-
         .pc_out(pc_if_id),
         .instruction_out(instruction_if_id)
     );
+
 
     // =========================================
     // 2. INSTRUCTION DECODE
@@ -89,16 +89,15 @@ module pipelined_processor(
         .immediate_out(immediate_id_ex),
         .instruction_out(instruction_id_ex),
 
-        .Branch_out(Branch_id_ex),
         .MemRead_out(MemRead_id_ex),
         .MemtoReg_out(MemtoReg_id_ex),
         .MemWrite_out(MemWrite_id_ex),
         .ALUSrc_out(ALUSrc_id_ex),
         .RegWrite_out(RegWrite_id_ex),
 
-        .ALUOp_out(ALUOp_id_ex),
         .alu_ctrl_out(alu_ctrl_id_ex)
     );
+
 
     // =========================================
     // 3. EXECUTION STAGE
@@ -108,13 +107,11 @@ module pipelined_processor(
         .clk(clk),
         .rst(rst),
 
-        .pc_in(pc_id_ex),
         .read_data1_in(read_data1_id_ex),
         .read_data2_in(read_data2_id_ex),
         .immediate_in(immediate_id_ex),
         .instruction_in(instruction_id_ex),
 
-        .Branch_in(Branch_id_ex),
         .MemRead_in(MemRead_id_ex),
         .MemtoReg_in(MemtoReg_id_ex),
         .MemWrite_in(MemWrite_id_ex),
@@ -133,6 +130,7 @@ module pipelined_processor(
         .MemWrite_out(MemWrite_ex_wb),
         .RegWrite_out(RegWrite_ex_wb)
     );
+
 
     // =========================================
     // 4. MEMORY + WRITE BACK

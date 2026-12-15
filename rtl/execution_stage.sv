@@ -4,13 +4,11 @@ module execution_stage(
     input logic rst,
 
     // Inputs from Instruction Decode
-    input logic [31:0] pc_in,
     input logic [31:0] read_data1_in,
     input logic [31:0] read_data2_in,
     input logic [31:0] immediate_in,
     input logic [31:0] instruction_in,
 
-    input logic Branch_in,
     input logic MemRead_in,
     input logic MemtoReg_in,
     input logic MemWrite_in,
@@ -34,7 +32,6 @@ module execution_stage(
     // Internal signals
     logic [31:0] alu_input2;
     logic [31:0] alu_result;
-
     logic [5:0] alu_sel;
 
     logic carry;
@@ -90,7 +87,7 @@ module execution_stage(
         .read_data_2(read_data2_in),
         .instruction_in(instruction_in),
 
-        .Branch_in(Branch_in),
+        .Branch_in(1'b0),
         .MemRead_in(MemRead_in),
         .MemtoReg_in(MemtoReg_in),
         .MemWrite_in(MemWrite_in),

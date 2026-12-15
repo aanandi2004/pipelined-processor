@@ -23,11 +23,11 @@ module memory_writeback(
     // Internal signal
     logic [31:0] mem_read_data;
 
-    // Pass instruction and control signal
+    // 1. Pass instruction and RegWrite
     assign instruction_out = instruction_in;
     assign RegWrite_out = RegWrite_in;
 
-    // 1. Data Memory
+    // 2. Data Memory
     data_mem DM(
         .clk(clk),
         .rst(rst),
@@ -38,7 +38,7 @@ module memory_writeback(
         .memread(MemRead_in)
     );
 
-    // 2. Write Back MUX
+    // 3. Write Back MUX
     mux_wb WB_MUX(
         .alu_result(alu_result_in),
         .mem_read_data(mem_read_data),
