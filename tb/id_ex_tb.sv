@@ -16,7 +16,7 @@ module tb_id_ex;
     logic RegWrite_in;
 
     logic [1:0] ALUOp_in;
-    logic [2:0] alu_ctrl_in;
+    logic [3:0] alu_ctrl_in;
 
     logic [31:0] pc_out;
     logic [31:0] read_data_1_out;
@@ -32,7 +32,7 @@ module tb_id_ex;
     logic RegWrite_out;
 
     logic [1:0] ALUOp_out;
-    logic [2:0] alu_ctrl_out;
+    logic [3:0] alu_ctrl_out;
 
     // DUT
     id_ex uut (
