@@ -1,3 +1,4 @@
+
 module id_ex(
     input logic clk, rst, flush,
 
@@ -15,7 +16,7 @@ module id_ex(
     input logic RegWrite_in,
 
     input logic [1:0] ALUOp_in,
-    input logic [2:0] alu_ctrl_in,
+    input logic [3:0] alu_ctrl_in,
 
     output logic [31:0] pc_out,
     output logic [31:0] read_data_1_out,
@@ -31,7 +32,7 @@ module id_ex(
     output logic RegWrite_out,
 
     output logic [1:0] ALUOp_out,
-    output logic [2:0] alu_ctrl_out
+    output logic [3:0] alu_ctrl_out
 );
 
 always_ff @(posedge clk) begin

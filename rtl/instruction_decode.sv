@@ -27,7 +27,7 @@ module instruction_decode(
     output logic RegWrite_out,
 
     output logic [1:0] ALUOp_out,
-    output logic [2:0] alu_ctrl_out
+    output logic [3:0] alu_ctrl_out
 );
 
     // Internal signals
@@ -43,7 +43,7 @@ module instruction_decode(
     logic RegWrite;
 
     logic [1:0] ALUOp;
-    logic [2:0] alu_ctrl;
+    logic [3:0] alu_ctrl;
 
     // 1. Control Unit
     control CTRL(

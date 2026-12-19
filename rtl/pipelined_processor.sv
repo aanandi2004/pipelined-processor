@@ -28,7 +28,7 @@ module pipelined_processor(
     logic ALUSrc_id_ex;
     logic RegWrite_id_ex;
 
-    logic [2:0] alu_ctrl_id_ex;
+    logic [3:0] alu_ctrl_id_ex;
 
 
     // =========================================

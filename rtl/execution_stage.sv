@@ -1,4 +1,3 @@
-
 module execution_stage(
     input logic clk,
     input logic rst,
@@ -15,7 +14,7 @@ module execution_stage(
     input logic ALUSrc_in,
     input logic RegWrite_in,
 
-    input logic [2:0] alu_ctrl_in,
+    input logic [3:0] alu_ctrl_in,
 
     // Outputs to Memory + Write Back
     output logic [31:0] addr_out,
@@ -32,7 +31,6 @@ module execution_stage(
     // Internal signals
     logic [31:0] alu_input2;
     logic [31:0] alu_result;
-    logic [5:0] alu_sel;
 
     logic carry;
     logic borrow;
@@ -48,26 +46,11 @@ module execution_stage(
         .alu_input2(alu_input2)
     );
 
-    // 2. ALU Control Encoding Conversion
-    always_comb begin
-        case(alu_ctrl_in)
-
-            3'b000: alu_sel = 6'b000000; // ADD
-            3'b001: alu_sel = 6'b000001; // SUB
-            3'b011: alu_sel = 6'b000011; // XOR
-            3'b100: alu_sel = 6'b000100; // AND
-            3'b101: alu_sel = 6'b000101; // OR
-
-            default: alu_sel = 6'b000000;
-
-        endcase
-    end
-
-    // 3. ALU
+    // 2. ALU
     alu ALU(
         .a(read_data1_in),
         .b(alu_input2),
-        .sel(alu_sel),
+        .sel(alu_ctrl_in),
         .alu_out(alu_result),
         .carry(carry),
         .borrow(borrow),
@@ -76,7 +59,7 @@ module execution_stage(
         .negative(negative)
     );
 
-    // 4. EX/WB Pipeline Register
+    // 3. EX/WB Pipeline Register
     ex_wb EXWB(
         .clk(clk),
         .rst(rst),
